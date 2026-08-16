@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cmets-os</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --fg: #1a1a1a;
+      --muted: #4a4a4a;
+      --bg: #f6f5f2;
+      --card: #fff;
+      --line: #d6d3cc;
+      --warn-bg: #f4ead4;
+      --warn-line: #c4a35a;
+      --link: #1a4d8c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #eeeae4;
+        --muted: #b3aea6;
+        --bg: #161513;
+        --card: #1f1e1b;
+        --line: #3a3833;
+        --warn-bg: #2a2416;
+        --warn-line: #8a7340;
+        --link: #8cb4e8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 17px/1.5 system-ui, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+    }
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.4rem;
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin: 2rem 0 0.6rem;
+    }
+    p, li { color: var(--fg); }
+    .lede, .muted { color: var(--muted); }
+    .lede { margin: 0 0 1.5rem; }
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+      margin: 0 0 1.75rem;
+    }
+    .disclaimer p { margin: 0; }
+    ul { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    li { margin: 0.35rem 0; }
+    a { color: var(--link); }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>cmets-os</h1>
+    <p class="lede">A GrapheneOS-based Android OS used internally at cmets. We publish the sources so others can look. This is not a supported public product.</p>
+
+    <div class="disclaimer">
+      <p><strong>Disclaimer.</strong> cmets-os is in early development and is provided as-is, at your own risk. It has not been systematically tested. There are no warranties of any kind. Ongoing support is not guaranteed. cmets-os is not affiliated with GrapheneOS or Google.</p>
+    </div>
+
+    <h2>What this is</h2>
+    <p>cmets-os tracks the <a href="https://grapheneos.org/">GrapheneOS</a> security baseline on Pixel-oriented trees (AOSP plus GrapheneOS hardening) and adds a small set of pragmatic UX and operations features that GrapheneOS does not ship. Work happens on <code>cmets-*</code> integration branches. The project is at an early stage: there is no full device-support program and no promise of regular public releases.</p>
+    <p>Source: <a href="https://github.com/cmets-os">github.com/cmets-os</a>.</p>
+
+    <h2>How it differs</h2>
+    <ul>
+      <li>Private Space apps can be pinned to the home screen. Lock and hide-when-locked behave the same on the home screen and in search.</li>
+      <li>Hide Users: hide secondary users from casual inspection. This is not forensic deniability.</li>
+      <li>Optional Shared encrypted folder for opted-in profiles, so files do not have to leave the device to move between spaces.</li>
+      <li>Per-app Play Integrity and region spoof for a narrow set of apps. DEVICE / STRONG integrity is not guaranteed.</li>
+      <li>When armed, authorizing a new ADB host wipes userdata. Charge-only and already-trusted keys do not.</li>
+      <li>SoftAP 5/6 GHz channel lists can be filled from wireless-regdb for the device’s real country. The country code is not spoofed.</li>
+      <li>In a split or app pair, you can screenshot one side. Screenshots can go to Default or Shared, separately for the main user and Private Space.</li>
+    </ul>
+
+    <h2>What we do not claim</h2>
+    <ul>
+      <li>Forensic plausible deniability for hidden users</li>
+      <li>Guaranteed Play Integrity <code>MEETS_DEVICE_INTEGRITY</code> or <code>MEETS_STRONG_INTEGRITY</code></li>
+      <li>Fitness for public production use, compatibility, or ongoing support</li>
+      <li>Any endorsement by GrapheneOS</li>
+    </ul>
+
+    <h2>Install</h2>
+    <p>Factory images and install instructions will be published here later.</p>
+
+    <footer>
+      <p>Source: <a href="https://github.com/cmets-os">github.com/cmets-os</a>. Built from <a href="https://grapheneos.org/">GrapheneOS</a>; not affiliated.</p>
+    </footer>
+  </main>
+</body>
+</html>
